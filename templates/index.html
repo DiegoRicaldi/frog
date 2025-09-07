@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analizador de Malware</title>
+    <style>
+        body { background-color: black; color: #00FF00; font-family: monospace; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 30px; }
+        th, td { border: 1px solid #00FF00; padding: 5px; text-align: left; }
+        th { background-color: #003300; }
+        img.logo { height: 80px; }
+    </style>
+</head>
+<body>
+    <img src="{{ url_for('static', filename='rana.png') }}" alt="Logo Rana" 
+     width="400" style="display: block; margin: 20px auto;">
+    <h1>Sube un archivo para analizar</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button type="submit">Analizar</button>
+    </form>
+
+    {% if result %}
+
+        <!-- Detect It Easy -->
+        <h2>Detect It Easy (DIE)</h2>
+        {% if result.detects %}
+            <table>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Nombre</th>
+                    <th>Versión</th>
+                    <th>Info</th>
+                </tr>
+                {% for val in result.detects[0]["values"]%}
+                    <tr>
+                        <td>{{ val.type }}</td>
+                        <td>{{ val.name }}</td>
+                        <td>{{ val.version }}</td>
+                        <td>{{ val.info }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <pre>{{ result.raw }}</pre>
+        {% endif %}
+
+        <!-- PEfile -->
+        <h2>PEfile Analysis</h2>
+        {% if result.pefile.sections %}
+            <h3>Secciones</h3>
+            <table>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Virtual Address</th>
+                    <th>Tamaño</th>
+                    <th>Entropía</th>
+                </tr>
+                {% for sec in result.pefile.sections %}
+                    <tr>
+                        <td>{{ sec.name }}</td>
+                        <td>{{ sec.virtual_address }}</td>
+                        <td>{{ sec.size }}</td>
+                        <td>{{ sec.entropy }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+
+            <h3>Imports</h3>
+            <table>
+                <tr>
+                    <th>DLL</th>
+                    <th>Funciones</th>
+                </tr>
+                {% for imp in result.pefile.imports %}
+                    <tr>
+                        <td>{{ imp.dll }}</td>
+                        <td>{{ imp.functions | join(', ') }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <pre>{{ result.pefile }}</pre>
+        {% endif %}
+
+        <!-- VirusTotal -->
+        <h2>VirusTotal</h2>
+        {% if result.virustotal.error %}
+            <p>{{ result.virustotal.error }}</p>
+        {% else %}
+            <p>Detectados como maliciosos: {{ result.virustotal.malicious_count }}</p>
+            {% if result.virustotal.entries %}
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>Antivirus</th>
+                        <th>Label</th>
+                    </tr>
+                    {% for entry in result.virustotal.entries %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ entry.antivirus }}</td>
+                            <td>{{ entry.label }}</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            {% endif %}
+        {% endif %}
+
+    {% endif %}
+</body>
+</html>

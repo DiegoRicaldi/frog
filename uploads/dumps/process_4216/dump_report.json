@@ -1,0 +1,19 @@
+ {
+  "pid" : 4216,
+  "output_dir" : "process_4216",
+  "dumped" : 
+  {
+   "total" : 1,
+   "dumped" : 1
+  },
+  "dumps" : [
+   {
+    "module" : "7ff67dd40000",
+    "module_size" : "152000",
+    "dump_file" : "7ff67dd40000.tmp_putty_empaquetado.exe",
+    "dump_mode" : "REALIGNED",
+    "is_shellcode" : 0,
+    "status" : 1
+   }
+  ]
+ }

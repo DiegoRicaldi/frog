@@ -1,0 +1,19 @@
+ {
+  "pid" : 13368,
+  "output_dir" : "process_13368",
+  "dumped" : 
+  {
+   "total" : 1,
+   "dumped" : 1
+  },
+  "dumps" : [
+   {
+    "module" : "7ff6850e0000",
+    "module_size" : "152000",
+    "dump_file" : "7ff6850e0000.tmp_putty_empaquetado.exe",
+    "dump_mode" : "REALIGNED",
+    "is_shellcode" : 0,
+    "status" : 1
+   }
+  ]
+ }

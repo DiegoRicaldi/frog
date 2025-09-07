@@ -1,0 +1,54 @@
+ {
+  "pid" : 13368,
+  "is_64_bit" : 1,
+  "is_managed" : 0,
+  "main_image_path" : "C:\\Users\\Rical\\OneDrive\\Desktop\\frog\\uploads\\tmp_putty_empaquetado.exe",
+  "used_reflection" : 0,
+  "scanner_version" : "0.4.1",
+  "scanned" : 
+  {
+   "total" : 37,
+   "skipped" : 0,
+   "modified" : 
+   {
+    "total" : 2,
+    "patched" : 1,
+    "iat_hooked" : 0,
+    "replaced" : 0,
+    "hdr_modified" : 1,
+    "implanted_pe" : 0,
+    "implanted_shc" : 0,
+    "unreachable_file" : 0,
+    "other" : 0
+   },
+   "errors" : 0
+  },
+  "scans" : [
+   {
+    "headers_scan" : {
+     "status" : 1,
+     "module" : "7ff6850e0000",
+     "module_size" : "152000",
+     "module_file" : "C:\\Users\\Rical\\OneDrive\\Desktop\\frog\\uploads\\tmp_putty_empaquetado.exe",
+     "is_connected_to_peb" : 1,
+     "is_pe_replaced" : 0,
+     "dos_hdr_modified" : 0,
+     "file_hdr_modified" : 0,
+     "nt_hdr_modified" : 0,
+     "ep_modified" : 0,
+     "sec_hdr_modified" : 0
+    }
+   },
+   {
+    "code_scan" : {
+     "status" : 1,
+     "module" : "7ff6850e0000",
+     "module_size" : "152000",
+     "module_file" : "C:\\Users\\Rical\\OneDrive\\Desktop\\frog\\uploads\\tmp_putty_empaquetado.exe",
+     "scanned_sections" : 2,
+     "unpacked_sections" : 1,
+     "patches" : 2933
+    }
+   }
+  ]
+ }
